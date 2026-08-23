@@ -1,0 +1,48 @@
+% !Mode:: "TeX:UTF-8"
+% 山东财经大学博士学位论文主文件
+% 编译：XeLaTeX -> BibTeX -> XeLaTeX -> XeLaTeX
+\documentclass[twoside,openany]{sdufethesis}
+
+\input{sdufe-cover.def}
+\input{sdufe-statement.def}
+\input{contents/info.tex}
+
+\begin{document}
+
+% 封面、英文封面、题名页和声明单面打印且不编页码。
+\pagestyle{empty}
+\pagenumbering{gobble}
+\makecover
+\makestatement
+
+% 摘要及其后的部分从罗马数字 i 开始，正文切换为阿拉伯数字 1。
+\pagenumbering{roman}
+\input{contents/abstract.tex}
+
+\clearpage
+\pdfbookmark[0]{目录}{toc}
+\markboth{目录}{}
+\tableofcontents
+
+% 如果论文包含较多图表，可取消下面两行注释；它们会各自独立成页。
+% \clearpage\listoffigures
+% \clearpage\listoftables
+
+\clearpage
+\pagenumbering{arabic}
+\pagestyle{fancy}
+\input{contents/ch1_intro.tex}
+% \input{contents/ch2_literature.tex}
+% \input{contents/ch3_method.tex}
+% \input{contents/ch4_empirical.tex}
+% \input{contents/ch5_conclusion.tex}
+
+% 参考文献按正文首次引用顺序排列；本地样式基于 GB/T 7714—2015。
+\bibliographystyle{sdufe-gbt7714-2015}
+\bibliography{contents/ref}
+
+\input{contents/appendix.tex}
+\input{contents/achievements.tex}
+\input{contents/ack.tex}
+
+\end{document}

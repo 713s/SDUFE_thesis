@@ -1,0 +1,14 @@
+* text=auto eol=lf
+
+*.tex text diff=tex
+*.cls text diff=tex
+*.def text diff=tex
+*.bst text
+*.bib text
+*.md text
+*.sh text eol=lf
+*.yml text eol=lf
+
+*.jpg binary
+*.png binary
+*.pdf binary

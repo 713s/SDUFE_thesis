@@ -1,0 +1,80 @@
+% !Mode:: "TeX:UTF-8"
+% ==============================================================================
+% 山东财经大学 博士学位论文 (SDUFE-Thesis)
+% 文件：contents/ch1_intro.tex (正文第一章示例)
+% 说明：演示章节层级、图表插入、公式编辑、脚注引用与参考文献交叉引用。
+% ==============================================================================
+
+\chapter{绪论}
+\label{chap:intro}
+
+这是第一章正文的开始。模板将章标题设置为三号黑体居中，节标题设置为四号黑体左对齐，正文设置为小四号并采用 1.5 倍行距。正式论文中请以研究内容替换本示例文字。
+
+\section{研究背景与意义}
+\label{sec:bg}
+
+\subsection{研究背景}
+在这里，我们将演示如何进行文献引用。\verb|\cite{}| 和兼容命令 \verb|\upcite{}| 均生成上标方括号引用，例如公共财政理论与财政联邦主义文献给出了相关讨论\cite{Musgrave1959,Oates1972}。引文序号应放在引文或转述观点的最后一个句号之前，参考文献按正文首次引用顺序排列。
+
+在线政策文件也可以直接引用\cite{StateCouncil2014}；正式论文请根据实际文献类型和访问日期核对条目。
+
+脚注使用 \verb|\footnote{}| 命令即可自动按页重新编号，并使用带圈数字\footnote{这是一个带圈数字的脚注示例。正式论文请只在需要补充说明时使用脚注。}。
+
+\subsection{研究意义}
+\subsubsection{理论意义}
+这里演示条标题以下的一级标题，自动编号为“（1）”。学校规定的“条标题”对应上面的 1.1.2 层级，使用小四号黑体；本级使用小四号宋体。
+
+\paragraph{分析框架}
+这里演示再下一级标题，自动使用带圈数字编号。
+
+\subsubsection{现实意义}
+在这一部分，我们来演示一下数学公式的插入。所有公式严格按照“章”进行编号。
+
+\begin{equation}
+    \label{eq:einstein}
+    E = mc^2
+\end{equation}
+
+如公式 \eqref{eq:einstein} 所示，这是著名的质能方程。底层的 \texttt{amsmath} 宏包为您提供了强大的数学符号支持。
+
+\section{图表插入示例}
+论文中不可避免地要插入图和表。图表标题使用五号字加粗，序号与标题之间空一格；图题在图下，表题在表上。
+
+\subsection{插入图片}
+系统默认会去 \texttt{figures/} 文件夹下寻找图片。为了方便编译演示，这里使用了一个黑色的占位方块代替实际图片。
+
+\begin{figure}[htbp]
+    \centering
+    % 如果您有实际图片，请注释掉下面这行 rule，并取消下一行的注释
+    \rule{8cm}{4cm} % 这是一个宽8cm、高4cm的占位黑块
+    % \includegraphics[width=0.6\textwidth]{your_image_name.png}
+    \caption{这是一个测试图片的标题}
+    \label{fig:test}
+\end{figure}
+
+如图\ref{fig:test}所示，利用 \verb|\label| 和 \verb|\ref| 进行交叉引用的编号会自动更新。即使您在前面插入了新的图片，这里的数字也绝对不会错乱。
+
+\subsection{插入三线表}
+学术论文通常使用“三线表”（顶部和底部线较粗，中间线较细）。模板已加载 \texttt{booktabs} 宏包。
+
+\begin{table}[htbp]
+    \centering
+    \caption{这是一个三线表的标题}
+    \label{tab:test}
+    \begin{tabular}{ccc}
+        \toprule
+        变量名称 & 符号 & 预期符号 \\
+        \midrule
+        经济增长 & GDP  & $+$ \\
+        外商投资 & FDI  & $+$ \\
+        环境污染 & ENV  & $-$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+在表\ref{tab:test}中，可以看到标准的三线表样式。
+
+跨页表应改用 \texttt{longtable}。后续页的“（续表）”题名写法见 README。
+
+\section{本章小结}
+本章主要介绍了研究背景与意义，并演示图、表、公式、脚注和参考文献引用。可复制本文件的结构创建 \texttt{ch2.tex}、\texttt{ch3.tex} 等后续章节。

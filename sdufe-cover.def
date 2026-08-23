@@ -1,0 +1,150 @@
+% !Mode:: "TeX:UTF-8"
+% 山东财经大学学位论文中文封面、英文封面和题名页。
+% 版式以学校写作规范附件 1、5、6 及用户提供的博士论文为依据。
+\makeatletter
+
+% ----- 元数据接口 ------------------------------------------------------------
+\newcommand*{\classification}[1]{\def\sdufe@classification{#1}}
+\newcommand*{\securitylevel}[1]{\def\sdufe@securitylevel{#1}}
+\newcommand*{\disciplinecode}[1]{\def\sdufe@udc{#1}}
+% 兼容旧稿：此前误用 UDC 作为“学科分类号”命令名。
+\newcommand*{\udc}[1]{\disciplinecode{#1}}
+\newcommand*{\studentid}[1]{\def\sdufe@studentid{#1}}
+% 为兼容旧稿保留；学科门类应写入“申请学位级别”，题名页不另列一行。
+\newcommand*{\categorycn}[1]{\def\sdufe@categorycn{#1}}
+
+\newcommand*{\titlecn}[1]{\def\sdufe@titlecn{#1}\sdufetitle{#1}}
+\newcommand*{\titleen}[1]{\def\sdufe@titleen{#1}}
+\newcommand*{\authorcn}[1]{\def\sdufe@authorcn{#1}}
+\newcommand*{\authoren}[1]{\def\sdufe@authoren{#1}}
+\newcommand*{\supervisor}[1]{\def\sdufe@supervisor{#1}}
+\newcommand*{\supervisoren}[1]{\def\sdufe@supervisoren{#1}}
+\newcommand*{\supervisortitle}[1]{\def\sdufe@supervisortitle{#1}}
+\newcommand*{\major}[1]{\def\sdufe@major{#1}}
+\newcommand*{\researchfield}[1]{\def\sdufe@researchfield{#1}}
+\newcommand*{\degreelevel}[1]{\def\sdufe@degreelevel{#1}}
+\newcommand*{\degreeen}[1]{\def\sdufe@degreeen{#1}}
+\newcommand*{\faculty}[1]{\def\sdufe@faculty{#1}}
+\newcommand*{\facultyen}[1]{\def\sdufe@facultyen{#1}}
+
+\newcommand*{\startdate}[1]{\def\sdufe@startdate{#1}}
+\newcommand*{\finishdate}[1]{\def\sdufe@finishdate{#1}}
+\newcommand*{\grantdate}[1]{\def\sdufe@grantdate{#1}}
+\newcommand*{\submitdate}[1]{\def\sdufe@submitdate{#1}}
+
+% ----- 共用排版 --------------------------------------------------------------
+\newcommand{\sdufe@covercodes}{%
+  \setstretch{1}%
+  \noindent
+  \begin{tabular}{@{}p{8.9cm}@{}l@{}}
+    \zihao{5}\heiti 中图分类号：\sdufe@classification &
+    \zihao{5}\heiti 密\quad 级：\sdufe@securitylevel\\[.42cm]
+    \zihao{5}\heiti 学科分类号：\sdufe@udc &
+    \zihao{5}\heiti 论文编号：\sdufe@studentid
+  \end{tabular}\par
+}
+
+\newcommand{\sdufe@wordmark}{%
+  \IfFileExists{figures/sdufe-wordmark.jpg}{%
+    \includegraphics[width=9.2cm]{sdufe-wordmark.jpg}%
+  }{%
+    \ClassError{sdufethesis}
+      {Missing figures/sdufe-wordmark.jpg}
+      {Restore the extracted SDUFE wordmark image before compiling.}%
+  }%
+}
+
+% 固定高度使一行或两行题目均不会带动下方信息块上下漂移。
+\newcommand{\sdufe@titleblock}{%
+  \parbox[c][2.55cm][c]{.92\textwidth}{%
+    \centering\setstretch{1}\fontsize{26pt}{32.5pt}\selectfont\heiti\bfseries
+    \sdufe@titlecn\par
+  }%
+}
+
+\newcommand{\sdufe@fourlabel}[5][5em]{%
+  \makebox[#1][s]{#2\hfill#3\hfill#4\hfill#5}：%
+}
+
+% ----- 中文封面 --------------------------------------------------------------
+\newcommand{\makechinesecover}{%
+  \clearpage\thispagestyle{empty}
+  \sdufe@covercodes
+  \begin{center}
+    \vspace*{1.26cm}
+    \sdufe@wordmark\par
+    \vspace{.42cm}
+    {\fontsize{36pt}{45pt}\selectfont\songti
+      \makebox[9.2cm][s]{博\hfill 士\hfill 学\hfill 位\hfill 论\hfill 文}\par}
+    \vspace{2.15cm}
+    \sdufe@titleblock\par
+    \vspace{1.85cm}
+    {\setstretch{1.25}\zihao{3}\songti
+      \begin{tabular}{@{}l l@{}}
+        \sdufe@fourlabel{作}{者}{姓}{名} & \sdufe@authorcn\\[.42cm]
+        \sdufe@fourlabel{学}{科}{专}{业} & \sdufe@major\\[.42cm]
+        \sdufe@fourlabel{指}{导}{教}{师} & \sdufe@supervisor\quad（\sdufe@supervisortitle）\\[.42cm]
+        \sdufe@fourlabel{培}{养}{学}{院} & \sdufe@faculty
+      \end{tabular}\par}
+    \vspace{1.12cm}
+    {\zihao{4}\songti\sdufe@submitdate\par}
+  \end{center}
+  \clearpage
+}
+
+% ----- 英文封面 --------------------------------------------------------------
+\newcommand{\makeenglishcover}{%
+  \clearpage\thispagestyle{empty}
+  \begin{center}
+    \vspace*{1.50cm}
+    {\setstretch{1}\fontsize{20pt}{31pt}\selectfont\bfseries
+      \parbox[t][4.0cm][t]{.94\textwidth}{\centering\sdufe@titleen\par}}\par
+    \vspace{.40cm}
+    {\zihao{4}A Dissertation Submitted for the Degree of \sdufe@degreeen\par}
+    \vspace{7.30cm}
+    {\setstretch{1.25}\fontsize{15pt}{18.75pt}\selectfont\bfseries
+      \begin{tabular}{@{}r l@{}}
+        Candidate: & \sdufe@authoren\\[.24cm]
+        Supervisor: & \sdufe@supervisoren
+      \end{tabular}\par}
+    \vspace{1.48cm}
+    {\fontsize{15pt}{18.75pt}\selectfont School of \sdufe@facultyen\par}
+    \vspace{.08cm}
+    {\fontsize{15pt}{18.75pt}\selectfont Shandong University of Finance and Economics\par}
+  \end{center}
+  \clearpage
+}
+
+% ----- 题名页 ----------------------------------------------------------------
+\newcommand{\maketitlepage}{%
+  \clearpage\thispagestyle{empty}
+  \sdufe@covercodes
+  \begin{center}
+    \vspace*{1.90cm}
+    {\fontsize{18pt}{24pt}\selectfont\heiti
+      \makebox[5.4cm][s]{博\hfill 士\hfill 学\hfill 位\hfill 论\hfill 文}\par}
+    \vspace{3.14cm}
+    \sdufe@titleblock\par
+  \end{center}
+  \vspace{7.51cm}
+  {\setstretch{1}\zihao{-4}\songti
+    \noindent
+    \begin{tabular}{@{}p{8.15cm}@{}p{\dimexpr\textwidth-8.15cm\relax}@{}}
+      \sdufe@fourlabel[6em]{作}{者}{姓}{名}\sdufe@authorcn &
+      申请学位级别：\sdufe@degreelevel\\[.20cm]
+      指导教师姓名：\sdufe@supervisor &
+      \makebox[6em][s]{职\hfill 称}：\sdufe@supervisortitle\\[.20cm]
+      \sdufe@fourlabel[6em]{学}{科}{专}{业}\sdufe@major &
+      \sdufe@fourlabel[6em]{研}{究}{方}{向}\sdufe@researchfield\\[.20cm]
+      \multicolumn{2}{@{}l@{}}{\sdufe@fourlabel[6em]{学}{习}{时}{间}自 \sdufe@startdate 起至 \sdufe@finishdate 止}\\[.20cm]
+      学位授予单位：山东财经大学 &
+      学位授予日期：\sdufe@grantdate
+    \end{tabular}\par}
+  \clearpage
+}
+
+% 装订顺序：中文封面、英文封面、题名页。
+\newcommand{\makecover}{\makechinesecover\makeenglishcover\maketitlepage}
+
+\makeatother
+\endinput

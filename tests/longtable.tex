@@ -1,0 +1,33 @@
+\documentclass{sdufethesis}
+\begin{document}
+\pagenumbering{arabic}
+\pagestyle{fancy}
+\sdufetitle{跨页表测试}
+\chapter{跨页表测试}
+\begin{longtable}{ccc}
+  \caption{财政收支统计}\label{tab:long-test}\\
+  \toprule
+  年份 & 财政收入 & 财政支出 \\
+  \midrule
+\endfirsthead
+  \sdufecontinuedcaption{财政收支统计}\\
+  \toprule
+  年份 & 财政收入 & 财政支出 \\
+  \midrule
+\endhead
+  \bottomrule
+\endfoot
+  2013 & 100 & 120 \\[25mm]
+  2014 & 101 & 121 \\[25mm]
+  2015 & 102 & 122 \\[25mm]
+  2016 & 103 & 123 \\[25mm]
+  2017 & 104 & 124 \\[25mm]
+  2018 & 105 & 125 \\[25mm]
+  2019 & 106 & 126 \\[25mm]
+  2020 & 107 & 127 \\[25mm]
+  2021 & 108 & 128 \\[25mm]
+  2022 & 109 & 129 \\[25mm]
+  2023 & 110 & 130 \\[25mm]
+  2024 & 111 & 131 \\
+\end{longtable}
+\end{document}
